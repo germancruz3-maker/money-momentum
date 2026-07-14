@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <meta name="description" content="Private personal finance tracker for income, spending, bills, savings, debt and purchase decisions.">
+  <title>Money Momentum</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="eyebrow">PERSONAL FINANCE</p>
+      <h1>Money Momentum</h1>
+    </div>
+    <button id="installBtn" class="secondary hidden" type="button">Install app</button>
+  </header>
+
+  <main>
+    <section id="motivation" class="motivation" aria-live="polite">
+      <span>Today’s motivation</span>
+      <blockquote id="quoteText"></blockquote>
+    </section>
+
+    <section id="reminderCard" class="reminder">
+      <div>
+        <strong>Keep your momentum.</strong>
+        <p id="reminderText">Add at least one transaction or review your dashboard today.</p>
+      </div>
+      <button id="markReviewBtn" class="secondary" type="button">Reviewed today</button>
+    </section>
+
+    <nav class="tabs" aria-label="App sections">
+      <button class="tab active" data-view="dashboard" type="button">Dashboard</button>
+      <button class="tab" data-view="income" type="button">Income</button>
+      <button class="tab" data-view="spending" type="button">Spending</button>
+      <button class="tab" data-view="planning" type="button">Plan</button>
+      <button class="tab" data-view="tools" type="button">Tools</button>
+    </nav>
+
+    <section id="dashboard" class="view active">
+      <div class="metrics">
+        <article class="metric"><span>This month income</span><strong id="mIncome">$0.00</strong></article>
+        <article class="metric"><span>This month spending</span><strong id="mSpending">$0.00</strong></article>
+        <article class="metric"><span>Available after spending</span><strong id="mAvailable">$0.00</strong></article>
+        <article class="metric"><span>Total savings</span><strong id="mSavings">$0.00</strong></article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-heading"><h2>Financial health</h2><span id="healthBadge" class="badge">Getting started</span></div>
+        <div class="score-row"><strong id="healthScore">0</strong><span>/ 100</span></div>
+        <div class="progress"><div id="healthBar"></div></div>
+        <p id="healthAdvice" class="muted"></p>
+      </article>
+
+      <article class="panel">
+        <h2>Upcoming bills</h2>
+        <div id="upcomingBills" class="empty">No bills added yet.</div>
+      </article>
+
+      <article class="panel">
+        <h2>Savings goals</h2>
+        <div id="goalSummary" class="empty">Create a savings goal in the Plan section.</div>
+      </article>
+    </section>
+
+    <section id="income" class="view">
+      <article class="panel">
+        <h2>Add paycheck</h2>
+        <p class="muted">Enter the amount manually or photograph a pay stub and use OCR to suggest values. Always review the result before saving.</p>
+        <div class="form-grid">
+          <label>Employer<input id="incomeSource" placeholder="Employer or income source"></label>
+          <label>Pay date<input id="incomeDate" type="date"></label>
+          <label>Gross pay<input id="grossPay" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Taxes and deductions<input id="deductions" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Net pay<input id="netPay" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Hours worked<input id="hoursWorked" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        </div>
+        <label class="file-label">Pay-stub image or PDF image
+          <input id="payStubImage" type="file" accept="image/*" capture="environment">
+        </label>
+        <img id="payStubPreview" class="preview hidden" alt="Pay stub preview">
+        <div class="button-row">
+          <button id="scanPayStubBtn" class="secondary" type="button">Read image</button>
+          <button id="saveIncomeBtn" class="primary" type="button">Save paycheck</button>
+        </div>
+        <p id="ocrStatus" class="muted" aria-live="polite"></p>
+      </article>
+      <article class="panel"><h2>Income history</h2><div id="incomeList" class="empty">No income recorded.</div></article>
+    </section>
+
+    <section id="spending" class="view">
+      <article class="panel">
+        <h2>Add expense</h2>
+        <div class="form-grid">
+          <label>Date<input id="expenseDate" type="date"></label>
+          <label>Merchant<input id="merchant" placeholder="Store or company"></label>
+          <label>Category<select id="expenseCategory"><option>Housing</option><option>Car</option><option>Gas</option><option>Groceries</option><option>Dining</option><option>Insurance</option><option>Phone</option><option>Subscriptions</option><option>School</option><option>Shopping</option><option>Entertainment</option><option>Other</option></select></label>
+          <label>Amount<input id="expenseAmount" type="number" inputmode="decimal" min="0" step="0.01"></label>
+        </div>
+        <button id="saveExpenseBtn" class="primary" type="button">Save expense</button>
+      </article>
+      <article class="panel"><h2>Recent spending</h2><div id="expenseList" class="empty">No expenses recorded.</div></article>
+    </section>
+
+    <section id="planning" class="view">
+      <article class="panel">
+        <h2>Add bill</h2>
+        <div class="form-grid">
+          <label>Bill name<input id="billName" placeholder="Rent, car, phone..."></label>
+          <label>Amount<input id="billAmount" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Next due date<input id="billDue" type="date"></label>
+          <label>Repeats<select id="billRepeat"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="once">One time</option></select></label>
+        </div>
+        <button id="saveBillBtn" class="primary" type="button">Save bill</button>
+      </article>
+
+      <article class="panel">
+        <h2>Add savings goal</h2>
+        <div class="form-grid">
+          <label>Goal name<input id="goalName" placeholder="Emergency fund"></label>
+          <label>Target amount<input id="goalTarget" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Current amount<input id="goalCurrent" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Target date<input id="goalDate" type="date"></label>
+        </div>
+        <button id="saveGoalBtn" class="primary" type="button">Save goal</button>
+      </article>
+
+      <article class="panel"><h2>Your plan</h2><div id="planningList" class="empty">No bills or goals yet.</div></article>
+    </section>
+
+    <section id="tools" class="view">
+      <article class="panel">
+        <h2>Can I afford it?</h2>
+        <div class="form-grid">
+          <label>Purchase price<input id="purchasePrice" type="number" inputmode="decimal" min="0" step="0.01"></label>
+          <label>Emergency reserve to protect<input id="reserveAmount" type="number" inputmode="decimal" min="0" step="0.01" value="1000"></label>
+        </div>
+        <button id="analyzePurchaseBtn" class="primary" type="button">Analyze purchase</button>
+        <div id="purchaseResult" class="result hidden" aria-live="polite"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Paycheck allocation</h2>
+        <p class="muted">Use your latest paycheck to create a suggested plan. You remain in control; the app never moves money.</p>
+        <div class="form-grid">
+          <label>Emergency savings %<input id="savePercent" type="number" min="0" max="100" value="10"></label>
+          <label>Investing %<input id="investPercent" type="number" min="0" max="100" value="5"></label>
+          <label>Extra debt %<input id="debtPercent" type="number" min="0" max="100" value="5"></label>
+        </div>
+        <button id="allocationBtn" class="primary" type="button">Create suggested plan</button>
+        <div id="allocationResult" class="result hidden"></div>
+      </article>
+
+      <article class="panel">
+        <h2>Data and reminders</h2>
+        <div class="button-stack">
+          <button id="notifyBtn" class="secondary" type="button">Enable reminder notifications</button>
+          <button id="exportBtn" class="secondary" type="button">Export backup</button>
+          <label class="secondary file-button">Import backup<input id="importFile" type="file" accept="application/json"></label>
+          <button id="clearBtn" class="danger" type="button">Erase all app data</button>
+        </div>
+        <p class="muted">Your financial entries stay on this device unless you export them. Pay-stub OCR runs in your browser when the OCR library is available.</p>
+      </article>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
